@@ -1,0 +1,27 @@
+server:
+    port: ${SERVER_PORT:8080}
+
+spring:
+    application:
+        name: zapotal-gateway
+    profiles:
+        active: ${SPRING_PROFILES_ACTIVE:local}
+
+django:
+    api:
+        url: ${DJANGO_API_URL:http://localhost:8000}
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health,info
+    endpoint:
+        health:
+            show-details: when-authorized
+
+logging:
+    level:
+        root: INFO
+        com.comunidad.gateway: INFO
+        org.hibernate.SQL: OFF
